@@ -1,37 +1,32 @@
 import 'package:flutter/material.dart';
-import 'card_type_selection_screen.dart';
+import 'package:cardieone/screens/auth/password_signup_screen.dart';
 
-class ConfirmPasswordScreen extends StatefulWidget {
-  final String email;
-  final String password;
-
-  const ConfirmPasswordScreen({
-    super.key,
-    required this.email,
-    required this.password,
-  });
+class EmailSignupScreen extends StatefulWidget {
+  const EmailSignupScreen({super.key});
 
   @override
-  State<ConfirmPasswordScreen> createState() => _ConfirmPasswordScreenState();
+  State<EmailSignupScreen> createState() => _EmailSignupScreenState();
 }
 
-class _ConfirmPasswordScreenState extends State<ConfirmPasswordScreen> {
+class _EmailSignupScreenState extends State<EmailSignupScreen> {
+  final _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  final _confirmController = TextEditingController();
-  bool _obscure = true;
 
   @override
   void dispose() {
-    _confirmController.dispose();
+    _emailController.dispose();
     super.dispose();
   }
 
   void _handleNext() {
     if (_formKey.currentState!.validate()) {
+      // Navigate to password creation screen
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => const CardTypeSelectionScreen(),
+          builder: (context) => PasswordSignupScreen(
+            email: _emailController.text,
+          ),
         ),
       );
     }
@@ -67,25 +62,27 @@ class _ConfirmPasswordScreenState extends State<ConfirmPasswordScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 8),
-
+                
+                // Title
                 const Text(
-                  'Confirm your password',
+                  'What\'s your email',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: Colors.black87,
                   ),
                 ),
-
+                
                 const SizedBox(height: 24),
-
+                
+                // Email input field
                 TextFormField(
-                  controller: _confirmController,
-                  obscureText: _obscure,
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
                   autofocus: true,
                   style: const TextStyle(fontSize: 16),
                   decoration: InputDecoration(
-                    hintText: 'Retype your password',
+                    hintText: 'Type your mail',
                     hintStyle: TextStyle(
                       color: Colors.grey[400],
                       fontSize: 16,
@@ -95,19 +92,6 @@ class _ConfirmPasswordScreenState extends State<ConfirmPasswordScreen> {
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 16,
-                    ),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscure
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined,
-                        color: Colors.grey[400],
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _obscure = !_obscure;
-                        });
-                      },
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -141,30 +125,29 @@ class _ConfirmPasswordScreenState extends State<ConfirmPasswordScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please retype your password';
+                      return 'Please enter your email';
                     }
-                    if (value != widget.password) {
-                      return 'Passwords do not match.';
-                    }
-                    if (value.length < 10) {
-                      return 'Use at least 10 characters.';
+                    if (!value.contains('@') || !value.contains('.')) {
+                      return 'Please enter a valid email';
                     }
                     return null;
                   },
                 ),
-
+                
                 const SizedBox(height: 8),
-
+                
+                // Helper text
                 Text(
-                  'Retype the same password.',
+                  'You\'ll need to confirm this email later.',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
                   ),
                 ),
-
+                
                 const SizedBox(height: 32),
-
+                
+                // Next button
                 Center(
                   child: SizedBox(
                     width: 160,
@@ -178,8 +161,7 @@ class _ConfirmPasswordScreenState extends State<ConfirmPasswordScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(28),
                         ),
-                        shadowColor:
-                            const Color(0xFF6366F1).withOpacity(0.3),
+                        shadowColor: const Color(0xFF6366F1).withOpacity(0.3),
                       ),
                       child: const Text(
                         'Next',
@@ -191,7 +173,7 @@ class _ConfirmPasswordScreenState extends State<ConfirmPasswordScreen> {
                     ),
                   ),
                 ),
-
+                
                 const Spacer(),
               ],
             ),

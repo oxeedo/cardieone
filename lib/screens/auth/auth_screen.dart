@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/auth_config.dart';
+import '../../models/auth_config.dart';
 import 'login_screen.dart';
 import 'email_signup_screen.dart';
 

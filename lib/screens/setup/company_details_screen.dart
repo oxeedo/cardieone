@@ -1,4 +1,4 @@
-import 'package:cardieone/screens/brand_identity_screen.dart';
+import 'package:cardieone/screens/setup/brand_identity_screen.dart';
 import 'package:flutter/material.dart';
 
 class CompanyDetailsScreen extends StatefulWidget {

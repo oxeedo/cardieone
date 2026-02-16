@@ -1,7 +1,7 @@
 import 'dart:math' as math show pi;
 
 import 'package:flutter/material.dart';
-import 'package:cardieone/screens/setup_ready_screen.dart';
+import 'package:cardieone/screens/setup/setup_ready_screen.dart';
 
 class CardProcessingScreen extends StatefulWidget {
   final String selectedCardType;

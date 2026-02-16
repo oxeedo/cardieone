@@ -1,39 +1,37 @@
 import 'package:flutter/material.dart';
-import 'confirm_password_screen.dart';
+import 'package:cardieone/screens/setup/card_type_selection_screen.dart';
 
-class PasswordSignupScreen extends StatefulWidget {
+class ConfirmPasswordScreen extends StatefulWidget {
   final String email;
-  
-  const PasswordSignupScreen({
+  final String password;
+
+  const ConfirmPasswordScreen({
     super.key,
     required this.email,
+    required this.password,
   });
 
   @override
-  State<PasswordSignupScreen> createState() => _PasswordSignupScreenState();
+  State<ConfirmPasswordScreen> createState() => _ConfirmPasswordScreenState();
 }
 
-class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
-  final _passwordController = TextEditingController();
+class _ConfirmPasswordScreenState extends State<ConfirmPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
-  bool _obscurePassword = true;
+  final _confirmController = TextEditingController();
+  bool _obscure = true;
 
   @override
   void dispose() {
-    _passwordController.dispose();
+    _confirmController.dispose();
     super.dispose();
   }
 
   void _handleNext() {
     if (_formKey.currentState!.validate()) {
-      // Navigate to password confirmation screen
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ConfirmPasswordScreen(
-            email: widget.email,
-            password: _passwordController.text,
-          ),
+          builder: (context) => const CardTypeSelectionScreen(),
         ),
       );
     }
@@ -69,27 +67,25 @@ class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 8),
-                
-                // Title
+
                 const Text(
-                  'Create a password',
+                  'Confirm your password',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: Colors.black87,
                   ),
                 ),
-                
+
                 const SizedBox(height: 24),
-                
-                // Password input field
+
                 TextFormField(
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
+                  controller: _confirmController,
+                  obscureText: _obscure,
                   autofocus: true,
                   style: const TextStyle(fontSize: 16),
                   decoration: InputDecoration(
-                    hintText: 'Type your password',
+                    hintText: 'Retype your password',
                     hintStyle: TextStyle(
                       color: Colors.grey[400],
                       fontSize: 16,
@@ -102,12 +98,14 @@ class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        _obscure
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                         color: Colors.grey[400],
                       ),
                       onPressed: () {
                         setState(() {
-                          _obscurePassword = !_obscurePassword;
+                          _obscure = !_obscure;
                         });
                       },
                     ),
@@ -143,7 +141,10 @@ class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter a password';
+                      return 'Please retype your password';
+                    }
+                    if (value != widget.password) {
+                      return 'Passwords do not match.';
                     }
                     if (value.length < 10) {
                       return 'Use at least 10 characters.';
@@ -151,21 +152,19 @@ class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
                     return null;
                   },
                 ),
-                
+
                 const SizedBox(height: 8),
-                
-                // Helper text
+
                 Text(
-                  'Use at least 10 characters.',
+                  'Retype the same password.',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
                   ),
                 ),
-                
+
                 const SizedBox(height: 32),
-                
-                // Next button
+
                 Center(
                   child: SizedBox(
                     width: 160,
@@ -179,7 +178,8 @@ class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(28),
                         ),
-                        shadowColor: const Color(0xFF6366F1).withOpacity(0.3),
+                        shadowColor:
+                            const Color(0xFF6366F1).withOpacity(0.3),
                       ),
                       child: const Text(
                         'Next',
@@ -191,7 +191,7 @@ class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
                     ),
                   ),
                 ),
-                
+
                 const Spacer(),
               ],
             ),

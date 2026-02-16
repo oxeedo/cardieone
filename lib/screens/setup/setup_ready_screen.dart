@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'dashboard_screen.dart';
+import 'package:cardieone/state/selected_card.dart';
+import 'package:cardieone/screens/home/dashboard_screen.dart';
 
 class SetupReadyScreen extends StatelessWidget {
   final String selectedCardType;
@@ -30,6 +30,8 @@ class SetupReadyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String path = assetPath ?? _resolveAsset(selectedCardType);
+    SelectedCard.assetPath = path;
+    SelectedCard.type = selectedCardType;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF1F4F8),

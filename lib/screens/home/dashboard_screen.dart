@@ -295,9 +295,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 60),
-        child: BottomNavigationBarExample(),
+      bottomNavigationBar: const Padding(
+        padding: EdgeInsets.only(bottom: 60),
+        child: BottomNavigationBarExample(initialIndex: 0),
       ),
     );
   }

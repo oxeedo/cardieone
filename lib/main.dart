@@ -1,5 +1,6 @@
+import 'package:cardieone/screens/auth/auth_screen.dart';
+import 'package:cardieone/screens/connect/connect_screen.dart';
 import 'package:flutter/material.dart';
-import 'screens/auth_screen.dart';
 import 'data/mock_auth_data.dart';
 
 void main() {
@@ -18,21 +19,16 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6366F1)),
         useMaterial3: true,
         elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size(160, 56),
-          ),
+          style: ElevatedButton.styleFrom(minimumSize: const Size(160, 56)),
         ),
         outlinedButtonTheme: OutlinedButtonThemeData(
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(160, 56),
-          ),
+          style: OutlinedButton.styleFrom(minimumSize: const Size(160, 56)),
         ),
         textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            minimumSize: const Size(160, 56),
-          ),
+          style: TextButton.styleFrom(minimumSize: const Size(160, 56)),
         ),
       ),
+      routes: {'/connect': (context) => const ConnectScreen()},
       home: const AnimatedAssetLogoLoader(),
     );
   }
@@ -42,10 +38,12 @@ class AnimatedAssetLogoLoader extends StatefulWidget {
   const AnimatedAssetLogoLoader({super.key});
 
   @override
-  State<AnimatedAssetLogoLoader> createState() => _AnimatedAssetLogoLoaderState();
+  State<AnimatedAssetLogoLoader> createState() =>
+      _AnimatedAssetLogoLoaderState();
 }
 
-class _AnimatedAssetLogoLoaderState extends State<AnimatedAssetLogoLoader> with SingleTickerProviderStateMixin {
+class _AnimatedAssetLogoLoaderState extends State<AnimatedAssetLogoLoader>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
@@ -78,9 +76,11 @@ class _AnimatedAssetLogoLoaderState extends State<AnimatedAssetLogoLoader> with 
 
   Future<void> _navigateNext() async {
     // Wait for both animation and API call to complete
-    final animationComplete = Future.delayed(const Duration(milliseconds: 1500));
+    final animationComplete = Future.delayed(
+      const Duration(milliseconds: 1500),
+    );
     final configFuture = MockAuthData.fetchAuthConfigFromApi();
-    
+
     // Wait for both to finish
     final results = await Future.wait([animationComplete, configFuture]);
     final config = results[1];

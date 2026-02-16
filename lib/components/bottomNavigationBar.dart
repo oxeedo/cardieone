@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'cards/cards_screen.dart';
+import 'profile/profile_screen.dart';
+import 'package:cardieone/screens/home/dashboard_screen.dart';
 
 class BottomNavigationBarExample extends StatefulWidget {
-  const BottomNavigationBarExample({super.key});
+  final int initialIndex;
+  const BottomNavigationBarExample({super.key, this.initialIndex = 0});
 
   @override
   _BottomNavigationBarExampleState createState() =>
@@ -12,8 +16,29 @@ class _BottomNavigationBarExampleState
     extends State<BottomNavigationBarExample> {
   int _selectedIndex = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget.initialIndex;
+  }
+
   void _onTab(int index) {
     setState(() => _selectedIndex = index);
+    if (index == 0) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+      );
+    } else if (index == 1) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const CardsScreen()),
+      );
+    } else if (index == 2) {
+      Navigator.of(context).pushNamed('/connect');
+    } else if (index == 3) {
+      Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const ProfileScreen()),
+      );
+    }
   }
 
   double _indicatorX() {
@@ -118,7 +143,7 @@ class _BottomNavigationBarExampleState
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: GestureDetector(
                 onTap: () {
-                  // wire this up to your action (e.g., connect/share)
+                  Navigator.of(context).pushNamed('/connect');
                 },
                 child: Container(
                   width: 72,

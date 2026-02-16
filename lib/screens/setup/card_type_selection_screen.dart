@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'card_setup_screen.dart';
+import 'package:cardieone/screens/setup/card_setup_screen.dart';
 
 
 class CardTypeSelectionScreen extends StatefulWidget {

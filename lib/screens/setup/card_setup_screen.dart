@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'company_details_screen.dart';
+import 'package:cardieone/screens/setup/company_details_screen.dart';
 
 class CardSetupScreen extends StatefulWidget {
   final String cardType;

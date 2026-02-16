@@ -1,31 +1,38 @@
 import 'package:flutter/material.dart';
-import 'password_signup_screen.dart';
+import 'package:cardieone/screens/auth/confirm_password_screen.dart';
 
-class EmailSignupScreen extends StatefulWidget {
-  const EmailSignupScreen({super.key});
+class PasswordSignupScreen extends StatefulWidget {
+  final String email;
+  
+  const PasswordSignupScreen({
+    super.key,
+    required this.email,
+  });
 
   @override
-  State<EmailSignupScreen> createState() => _EmailSignupScreenState();
+  State<PasswordSignupScreen> createState() => _PasswordSignupScreenState();
 }
 
-class _EmailSignupScreenState extends State<EmailSignupScreen> {
-  final _emailController = TextEditingController();
+class _PasswordSignupScreenState extends State<PasswordSignupScreen> {
+  final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  bool _obscurePassword = true;
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
   void _handleNext() {
     if (_formKey.currentState!.validate()) {
-      // Navigate to password creation screen
+      // Navigate to password confirmation screen
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => PasswordSignupScreen(
-            email: _emailController.text,
+          builder: (context) => ConfirmPasswordScreen(
+            email: widget.email,
+            password: _passwordController.text,
           ),
         ),
       );
@@ -65,7 +72,7 @@ class _EmailSignupScreenState extends State<EmailSignupScreen> {
                 
                 // Title
                 const Text(
-                  'What\'s your email',
+                  'Create a password',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -75,14 +82,14 @@ class _EmailSignupScreenState extends State<EmailSignupScreen> {
                 
                 const SizedBox(height: 24),
                 
-                // Email input field
+                // Password input field
                 TextFormField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
+                  controller: _passwordController,
+                  obscureText: _obscurePassword,
                   autofocus: true,
                   style: const TextStyle(fontSize: 16),
                   decoration: InputDecoration(
-                    hintText: 'Type your mail',
+                    hintText: 'Type your password',
                     hintStyle: TextStyle(
                       color: Colors.grey[400],
                       fontSize: 16,
@@ -92,6 +99,17 @@ class _EmailSignupScreenState extends State<EmailSignupScreen> {
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 16,
+                    ),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        color: Colors.grey[400],
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _obscurePassword = !_obscurePassword;
+                        });
+                      },
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -125,10 +143,10 @@ class _EmailSignupScreenState extends State<EmailSignupScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your email';
+                      return 'Please enter a password';
                     }
-                    if (!value.contains('@') || !value.contains('.')) {
-                      return 'Please enter a valid email';
+                    if (value.length < 10) {
+                      return 'Use at least 10 characters.';
                     }
                     return null;
                   },
@@ -138,7 +156,7 @@ class _EmailSignupScreenState extends State<EmailSignupScreen> {
                 
                 // Helper text
                 Text(
-                  'You\'ll need to confirm this email later.',
+                  'Use at least 10 characters.',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
